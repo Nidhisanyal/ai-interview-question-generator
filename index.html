@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Interview Question Generator</title>
+  <meta name="description" content="Generate interview questions based on a resume and job role.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1 class="title">Interview Question Generator</h1>
+    <div class="theme-toggle">
+      <label class="switch">
+        <input type="checkbox" id="darkModeToggle" />
+        <span class="slider round"></span>
+      </label>
+      <span class="toggle-label">Dark mode</span>
+    </div>
+    <form id="questionForm" class="form">
+      <label for="roleInput">Job Role:</label>
+      <input type="text" id="roleInput" class="neon-input" placeholder="e.g., Software Engineer" required />
+      <label for="resumeInput">Resume (optional):</label>
+      <input type="file" id="resumeInput" class="neon-input" accept=".txt" />
+      <button type="submit" class="glow-button generate-btn">Generate Questions</button>
+    </form>
+      <section id="output" class="output-section hidden">
+        <h2 class="role"></h2>
+        <div class="category" id="technicalCategory"><h3>Technical</h3><ol class="question-list" id="technicalList"></ol></div>
+        <div class="category" id="behavioralCategory"><h3>Behavioral</h3><ol class="question-list" id="behavioralList"></ol></div>
+        <div class="category" id="situationalCategory"><h3>Situational</h3><ol class="question-list" id="situationalList"></ol></div>
+        <button id="downloadBtn" class="glow-button download-btn">Download JSON</button>
+      </section>
+    <div id="loading" class="loading hidden">Loading…</div>
+    <p id="errorMsg" class="error hidden"></p>
+  </main>
+  <script>
+    const form = document.getElementById('questionForm');
+    const output = document.getElementById('output');
+    const roleEl = output.querySelector('.role');
+    const listEl = output.querySelector('.question-list');
+    const loadingEl = document.getElementById('loading');
+    const errorEl = document.getElementById('errorMsg');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const darkToggle = document.getElementById('darkModeToggle');
+
+    // Dark‑mode persistence
+    const applyTheme = (dark) => {
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      darkToggle.checked = dark;
+      localStorage.setItem('darkMode', dark ? '1' : '0');
+    };
+    applyTheme(localStorage.getItem('darkMode') === '1');
+    darkToggle.addEventListener('change', () => applyTheme(darkToggle.checked));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.classList.add('hidden');
+      loadingEl.classList.remove('hidden');
+      output.classList.add('hidden');
+      const role = document.getElementById('roleInput').value.trim();
+      const resumeFile = document.getElementById('resumeInput').files[0];
+      let query = `role=${encodeURIComponent(role)}`;
+      if (resumeFile) {
+        // Simple client‑side read – send content as base64 (placeholder, real API would accept file upload)
+        const text = await resumeFile.text();
+        query += `&resume=${encodeURIComponent(text)}`;
+      }
+      try {
+        const resp = await fetch(`/generate?${query}`);
+        if (!resp.ok) throw new Error('Server error');
+        const data = await resp.json();
+        roleEl.textContent = `Role: ${data.role}`;
+        // Clear previous categories
+        document.getElementById('technicalList').innerHTML = '';
+        document.getElementById('behavioralList').innerHTML = '';
+        document.getElementById('situationalList').innerHTML = '';
+        data.questions.forEach(q => {
+          const li = document.createElement('li');
+          li.textContent = q;
+          // Simple heuristic to categorize questions
+          if (/Explain|How do you|What are/.test(q)) {
+            document.getElementById('technicalList').appendChild(li);
+          } else if (/Tell me|Describe|How/.test(q)) {
+            document.getElementById('behavioralList').appendChild(li);
+          } else {
+            document.getElementById('situationalList').appendChild(li);
+          }
+        });
+        // Show categories only if they have items
+        const techCat = document.getElementById('technicalCategory');
+        const behavCat = document.getElementById('behavioralCategory');
+        const situCat = document.getElementById('situationalCategory');
+        techCat.style.display = document.getElementById('technicalList').children.length ? 'block' : 'none';
+        behavCat.style.display = document.getElementById('behavioralList').children.length ? 'block' : 'none';
+        situCat.style.display = document.getElementById('situationalList').children.length ? 'block' : 'none';
+        output.classList.remove('hidden');
+        downloadBtn.onclick = () => {
+          const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = `${data.role.replace(/\s+/g, '_')}_questions.json`;
+          a.click(); URL.revokeObjectURL(url);
+        };
+      } catch (err) {
+        errorEl.textContent = err.message;
+        errorEl.classList.remove('hidden');
+      } finally {
+        loadingEl.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

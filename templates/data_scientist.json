@@ -1,0 +1,17 @@
+{
+  "technical": [
+    "Explain a complex machine learning model you built using {{skill}}.",
+    "How do you handle missing data when applying {{skill}} techniques?",
+    "Describe a time you improved model performance with {{skill}}.",
+    "What are the challenges of scaling {{skill}} pipelines?"
+  ],
+  "behavioral": [
+    "Tell me about a project where you collaborated with cross‑functional teams.",
+    "How do you stay updated with the latest developments in data science?",
+    "Describe a situation where you had to explain technical concepts to a non‑technical audience."
+  ],
+  "situational": [
+    "Imagine you receive a dataset with biased samples. How would you address it?",
+    "If a stakeholder requests a model with higher interpretability but lower accuracy, what would you do?"
+  ]
+}

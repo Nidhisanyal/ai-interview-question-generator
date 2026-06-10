@@ -1,0 +1,16 @@
+{
+  "technical": [
+    "Explain how you have used {{skill}} in a recent project.",
+    "What are the common challenges when working with {{skill}} and how do you overcome them?",
+    "Can you describe a performance optimization you performed using {{skill}}?"
+  ],
+  "behavioral": [
+    "Tell me about a time you faced a difficult problem at work and how you solved it.",
+    "Describe a situation where you had to collaborate with a cross‑functional team.",
+    "How do you prioritize tasks when you have multiple deadlines?"
+  ],
+  "situational": [
+    "Imagine the product you are building experiences a sudden spike in traffic. How would you ensure scalability?",
+    "If a stakeholder requests a feature that conflicts with the current architecture, how would you handle it?"
+  ]
+}

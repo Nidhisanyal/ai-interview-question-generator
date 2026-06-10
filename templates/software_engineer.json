@@ -1,0 +1,16 @@
+{
+  "technical": [
+    "Explain a complex system you designed using {{skill}}.",
+    "How do you ensure code quality and testing when working with {{skill}}?",
+    "Describe a performance bottleneck you encountered with {{skill}} and how you resolved it."
+  ],
+  "behavioral": [
+    "Tell me about a time you led a team to deliver a critical feature.",
+    "How do you handle tight deadlines and competing priorities?",
+    "Describe a situation where you received critical feedback and how you responded."
+  ],
+  "situational": [
+    "If you were to redesign a legacy system using modern technologies, what approach would you take?",
+    "How would you mentor a junior developer struggling with {{skill}}?"
+  ]
+}

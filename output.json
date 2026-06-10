@@ -1,0 +1,14 @@
+{
+  "role": "Software Engineer",
+  "questions": [
+    "Can you describe a performance optimization you performed using Languages: JavaScript, TypeScript, Python, HTML5, CSS3, SQL?",
+    "What are the common challenges when working with Frameworks & Libraries: React, Express, Node.js, Next.js, Redux, Tailwind CSS and how do you overcome them?",
+    "Explain how you have used Databases & Tools: PostgreSQL, MongoDB, Redis, Docker, Git, REST APIs in a recent project.",
+    "Can you describe a performance optimization you performed using Cloud & DevOps: AWS (S3, EC2, Lambda), CI/CD pipelines?",
+    "Describe a situation where you had to collaborate with a cross\u2011functional team.",
+    "Tell me about a time you faced a difficult problem at work and how you solved it.",
+    "Describe a situation where you had to collaborate with a cross\u2011functional team.",
+    "Imagine the product you are building experiences a sudden spike in traffic. How would you ensure scalability?",
+    "If a stakeholder requests a feature that conflicts with the current architecture, how would you handle it?"
+  ]
+}

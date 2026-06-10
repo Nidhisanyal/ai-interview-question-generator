@@ -1,0 +1,220 @@
+/*
+  Futuristic UI enhancements for the Interview Question Generator
+  Uses neon glow, animated gradient background, and dark‑mode tweaks.
+*/
+
+/* ---- Color palette (HSL) ---- */
+:root {
+  --gradient-start: hsl(330, 80%, 45%);   /* neon magenta */
+  --gradient-end: hsl(190, 80%, 55%);     /* electric cyan */
+  --bg-dark: hsl(230, 20%, 8%);
+  --glass-bg: rgba(20, 20, 30, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --text-primary: hsl(0, 0%, 90%);
+  --text-secondary: hsl(0, 0%, 70%);
+  --accent: hsl(45, 100%, 60%); /* neon amber */
+  --neon-glow: 0 0 8px rgba(255, 0, 255, 0.7), 0 0 16px rgba(0, 255, 255, 0.7);
+}
+
+/* Form styling */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.form label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.form input[type="text"], .form input[type="file"] {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+  transition: box-shadow 0.3s ease;
+}
+.form input:focus {
+  outline: none;
+  box-shadow: var(--neon-glow);
+}
+.generate-btn {
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--neon-glow);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.generate-btn:hover {
+  transform: translateY(-2px);
+  background: hsl(45, 100%, 65%);
+}
+
+[data-theme="dark"] {
+  --gradient-start: hsl(200, 80%, 20%);
+  --gradient-end: hsl(250, 80%, 30%);
+  --bg-dark: hsl(230, 20%, 5%);
+  --glass-bg: rgba(0, 0, 0, 0.55);
+  --text-primary: hsl(0, 0%, 95%);
+  --accent: hsl(190, 80%, 60%);
+}
+
+/* ---- Base styles ---- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  animation: bgShift 30s linear infinite;
+}
+
+@keyframes bgShift {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.container {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  max-width: 720px;
+  width: 90%;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  animation: fadeIn 0.6s ease-out;
+}
+
+.title {
+  margin: 0 0 1.5rem 0;
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: center;
+  background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- Input & Button neon styles ---- */
+.neon-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0 1rem 0;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  box-shadow: 0 0 6px var(--neon);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.neon-input:focus {
+  background: rgba(255,255,255,0.1);
+  box-shadow: 0 0 12px var(--neon);
+}
+
+.glow-button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--neon);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.glow-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px var(--neon);
+}
+
+/* ---- Switch (dark‑mode toggle) ---- */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+}
+.switch input {display:none;}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(255,255,255,0.12);
+  transition: .4s;
+  border-radius: 24px;
+}
+.slider:before {
+  position: absolute;
+  content:"";
+  height: 20px; width: 20px;
+  left:2px; bottom:2px;
+  background: var(--neon);
+  transition:.4s;
+  border-radius:50%;
+}
+input:checked + .slider {background: var(--accent);}
+input:checked + .slider:before {transform: translateX(24px); background:#fff;}
+
+.toggle-label {margin-left: 0.75rem; color: var(--text-secondary);}
+
+/* ---- Loading spinner ---- */
+.loading {
+  margin: 1rem auto;
+  border: 4px solid rgba(255,255,255,0.2);
+  border-top: 4px solid var(--neon);
+  border-radius: 50%;
+  width: 36px; height: 36px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {to {transform: rotate(360deg);}}
+
+/* ---- Question list ---- */
+.question-list {
+  list-style: decimal inside;
+  padding-left: 0;
+  margin: 0;
+}
+.question-item {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  transition: transform 0.2s, background 0.2s;
+  line-height: 1.4;
+}
+.question-item:hover {
+  transform: translateX(4px);
+  background: rgba(255,255,255,0.08);
+}
+
+.error {color:#ff6b6b; font-weight:500; text-align:center;}
+
+/* ---- Animations ---- */
+@keyframes fadeIn {from {opacity:0; transform:translateY(12px);} to {opacity:1; transform:translateY(0);}}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+  .title {font-size:1.6rem;}
+  .container {padding:1.5rem;}
+}
